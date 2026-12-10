@@ -25,21 +25,25 @@ from ej4c1 import calculate_rectangle_area
 def test_calculate_rectangle_area(): 
     # Prueba con valores enteros positivos para ancho y alto.   
     # Write here your code
+    result = calculate_rectangle_area(10, 5)
+    assert result == 50
 
+    result = calculate_rectangle_area(5, 10)
+    assert result == 50
     # Change the following line
-    assert False
-    
-def test_value_error_calculate_rectangle_area():
+
+@pytest.mark.parametrize("width, height", [(-20, 20), (20, -20)])
+def test_value_error_calculate_rectangle_area(width, height):
     # Prueba con ancho/alto negativo.
     # Write here your code
-    
+    with pytest.raises(ValueError, match="Width and height must be non-negative."):
+        calculate_rectangle_area(width, height)
     # Change the following line
-    assert False
     
-
-def test_type_error_calculate_rectangle_area():
+@pytest.mark.parametrize("width, height", [("casa", 20), (20, "casa")])
+def test_type_error_calculate_rectangle_area(width, height):
     # Prueba con ancho/alto no numérico.
     # Write here your code
-    
+    with pytest.raises(TypeError, match="Width and height must be numbers."):
+        calculate_rectangle_area(width, height)
     # Change the following line
-    assert False
